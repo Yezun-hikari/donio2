@@ -3,42 +3,7 @@
 
   var CM = 96 / 2.54;
 
-  /* Videos: erst der Klick lädt den Player */
-  document.querySelectorAll('[data-yt]').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-
-      var box = document.createElement('div');
-      box.className = 'player';
-
-      var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.yt + '?autoplay=1';
-      frame.title = link.dataset.title;
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-
-      var out = document.createElement('a');
-      out.className = 'out';
-      out.href = link.href;
-      out.textContent = 'Auf YouTube öffnen';
-
-      box.append(frame, out);
-
-      if (link.classList.contains('row')) {
-        var title = document.createElement('p');
-        title.className = 'title';
-        title.textContent = link.dataset.title;
-        box.append(title);
-      }
-      link.replaceWith(box);
-      frame.focus();
-      measure();
-    });
-  });
-
-  /* Bin ich live? */
+  /* Ist er live? */
   var live = document.querySelector('[data-live]');
   var answer = document.querySelector('.answer');
 
